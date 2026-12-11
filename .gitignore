@@ -1,0 +1,6 @@
+.DS_Store
+node_modules/
+dist/
+concepts/
+concepts-r2/
+*.log

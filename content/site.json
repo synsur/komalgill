@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-11T12:00:00-05:00",
+  "dateModified": "2026-12-11",
+  "domain": "https://komalgill.com",
+  "person": {
+    "name": "Komal Gill",
+    "pronunciation": {
+      "ipa": "/ˈkoʊ.məl ɡɪl/",
+      "respelling": "KOH-mul GIL"
+    },
+    "role": "Founder, Revhance Inc.",
+    "headline": "Founder of Revhance Inc.",
+    "craftLine": "Small, fast software from Toronto. Most of it works offline.",
+    "bio": "Founder of Revhance Inc. in Toronto, Canada. Building small, fast native Apple apps, offline finance tools, and audio utilities without bloat or trackers.",
+    "location": {
+      "city": "Toronto",
+      "region": "Ontario",
+      "country": "Canada",
+      "countryCode": "CA",
+      "coordinates": "43°39′N 79°23′W",
+      "shortCoord": "43°39′N",
+      "timezone": "America/Toronto"
+    },
+    "email": "komal@revhance.com",
+    "github": {
+      "handle": "synsur",
+      "url": "https://github.com/synsur"
+    },
+    "contactPrompt": "Open to interesting problems, partnerships, sponsorships, or a quick hello."
+  },
+  "studio": {
+    "name": "Revhance Inc.",
+    "url": "https://revhance.com",
+    "location": "Canada",
+    "summary": "Independent Canadian software and app development and publishing company."
+  },
+  "works": [
+    {
+      "id": "verge",
+      "catalogueNo": "01",
+      "name": "verge",
+      "url": "https://ontheverge.app",
+      "schemaType": "SoftwareApplication",
+      "operatingSystem": "macOS",
+      "applicationCategory": "ProductivityApplication",
+      "medium": "Swift · macOS",
+      "status": "Out now",
+      "year": 2026,
+      "summary": "An 8-pixel line resting at the right edge of your Mac. Keyboard-first tasks with zero trackers.",
+      "needsNetworkFor": "License check on first activation."
+    },
+    {
+      "id": "selfaudit",
+      "catalogueNo": "02",
+      "name": "SelfAudit",
+      "url": "https://selfaudit.org",
+      "schemaType": "WebApplication",
+      "operatingSystem": "Web",
+      "applicationCategory": "FinanceApplication",
+      "medium": "Web · Local-first",
+      "status": "Out now",
+      "year": 2026,
+      "summary": "13 browser finance tools that parse bank statements and catch hidden subscriptions in Airplane Mode.",
+      "needsNetworkFor": "Nothing after the page loads."
+    },
+    {
+      "id": "rhymecut",
+      "catalogueNo": "03",
+      "name": "RhymeCut",
+      "url": "https://rhymecut.com",
+      "schemaType": "WebApplication",
+      "operatingSystem": "Web",
+      "applicationCategory": "MultimediaApplication",
+      "medium": "Web · Audio & Video",
+      "status": "Out now",
+      "year": 2026,
+      "summary": "Browser studio for multi-syllable rhyme breakdowns and beat-intact vocal clean edits.",
+      "needsNetworkFor": "Optional Precision vocal separation and Stripe checkout."
+    },
+    {
+      "id": "pretrack",
+      "catalogueNo": "04",
+      "name": "Pretrack",
+      "url": "https://pretrack.app",
+      "schemaType": "WebApplication",
+      "operatingSystem": "Web",
+      "applicationCategory": "MultimediaApplication",
+      "medium": "Web · Offline Audio",
+      "status": "Out now",
+      "year": 2026,
+      "summary": "Zero-upload browser audio prep: BPM and Auto-Tune key lock, Vocal Pocket EQ, and broken beat repair.",
+      "needsNetworkFor": "Nothing for core browser tools."
+    },
+    {
+      "id": "factful",
+      "catalogueNo": "05",
+      "name": "Factful",
+      "url": "https://factful.app",
+      "schemaType": "MobileApplication",
+      "operatingSystem": "iOS, iPadOS",
+      "applicationCategory": "ReferenceApplication",
+      "medium": "Swift · iOS & iPadOS",
+      "status": "Out now",
+      "year": 2026,
+      "summary": "Verified, surprising facts for iPhone and iPad. Pull a page down to tear it off; every entry cites its source.",
+      "needsNetworkFor": "Syncing new verified fact packs."
+    },
+    {
+      "id": "vocabexpand",
+      "catalogueNo": "06",
+      "name": "VocabExpand",
+      "url": "https://vocabexpand.com",
+      "schemaType": "MobileApplication",
+      "operatingSystem": "iOS",
+      "applicationCategory": "EducationalApplication",
+      "medium": "Swift · iOS",
+      "status": "Out now",
+      "year": 2026,
+      "summary": "One crisp word a day with pronunciation drills and etymology. App Store Data Not Collected.",
+      "needsNetworkFor": "Nothing after install."
+    },
+    {
+      "id": "steppet",
+      "catalogueNo": "07",
+      "name": "StepPet",
+      "url": "https://revhance.com",
+      "schemaType": "MobileApplication",
+      "operatingSystem": "iOS",
+      "applicationCategory": "HealthApplication",
+      "medium": "Swift · iOS",
+      "status": "Out now",
+      "year": 2026,
+      "summary": "Walking companion in Apple Health, Dynamic Island, and Lock Screen biomes. No accounts, no cloud health uploads.",
+      "needsNetworkFor": "Nothing. Health data stays on-device."
+    }
+  ],
+  "colophon": {
+    "edition": "01",
+    "editionName": "Meridian Glass",
+    "date": "December 2026",
+    "footerLabel": "Colophon",
+    "divisionOfLabor": "Komal Gill authored the content, canonical schema, engineering constraints, curation, selection, and final review. Edition 01 (Meridian Glass) was designed and built with a frontier AI model against the standing blank-page brief.",
+    "promotionRule": "When a new frontier model releases, it builds fresh first screens against the same standing brief. A new Edition takes the live homepage only if it beats the incumbent blind across desktop and real iPhone Safari; otherwise it is archived as not promoted.",
+    "archiveSeoRule": "Archived Editions are frozen snapshots marked noindex, follow with rel=canonical pointing to https://komalgill.com/ so search and answer engines never quote stale facts.",
+    "methodDisclosure": "Because live Editions are public on the web, future models may have trained on earlier Editions. That exposure is disclosed plainly whenever a new Edition is benchmarked."
+  }
+}
