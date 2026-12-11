@@ -10,6 +10,7 @@ const JSON_HEADERS = {
   'Cache-Control': 'no-store',
   'X-Content-Type-Options': 'nosniff',
 };
+const MAX_BYTES = 64 * 1024;
 
 function respondJson(status, payload, extra = {}) {
   return new Response(JSON.stringify(payload), {
@@ -30,65 +31,71 @@ export async function onRequest(context) {
     return respondJson(405, { ok: false, error: 'Method not allowed.' }, { Allow: 'POST' });
   }
 
+  // Same-origin only. Browsers attach Origin on POST requests, including plain HTML form posts.
+  const origin = request.headers.get('origin');
+  if (origin && origin !== new URL(request.url).origin) {
+    return respondJson(403, { ok: false, error: 'Cross-origin requests are not accepted.' });
+  }
+
   const contentType = String(request.headers.get('content-type') || '');
-  const isFormPost = /application\/x-www-form-urlencoded|multipart\/form-data/i.test(contentType);
+  const isFormPost = /application\/x-www-form-urlencoded/i.test(contentType);
+  const fail = (status, error) =>
+    isFormPost ? redirectTo(request, '#contact-error') : respondJson(status, { ok: false, error });
+
+  if (Number(request.headers.get('content-length')) > MAX_BYTES) {
+    return fail(413, 'Message is too long.');
+  }
 
   let rawText = '';
   try {
     rawText = await request.text();
   } catch {
-    return respondJson(400, { ok: false, error: 'Could not read request body.' });
+    return fail(400, 'Could not read request body.');
   }
 
-  if (rawText.length > 64 * 1024) {
-    return respondJson(413, { ok: false, error: 'Message is too long.' });
+  if (rawText.length > MAX_BYTES) {
+    return fail(413, 'Message is too long.');
   }
 
   let body = {};
-  if (/x-www-form-urlencoded/i.test(contentType)) {
+  if (isFormPost) {
     body = Object.fromEntries(new URLSearchParams(rawText));
-  } else if (/application\/json/i.test(contentType)) {
+  } else {
     try {
       body = JSON.parse(rawText || '{}') || {};
     } catch {
       return respondJson(400, { ok: false, error: 'Invalid JSON payload.' });
     }
-  } else {
-    try {
-      body = JSON.parse(rawText || '{}') || {};
-    } catch {
-      body = Object.fromEntries(new URLSearchParams(rawText));
-    }
+  }
+  if (typeof body !== 'object' || Array.isArray(body)) {
+    body = {};
   }
 
   const name = String(body.name || '').trim();
   const contact = String(body.contact || '').trim();
   const message = String(body.message || '').trim();
-  const honeypot = String(body.company_url || '').trim();
+  const honeypot = String(body.kg_hp || '').trim();
   const elapsed = Number(body.form_elapsed_s);
 
-  // Silent drop for obvious bot spam
-  const combined = `${name} ${contact} ${message}`;
-  const linkCount = (combined.match(/https?:\/\//gi) || []).length;
-  const isSpam =
-    honeypot.length > 0 ||
-    (Number.isFinite(elapsed) && elapsed >= 0 && elapsed < 2.5) ||
-    combined.length > 8000 ||
-    linkCount > 3 ||
-    /\[url=|\[link=|<a\s+href=/i.test(combined);
-
-  if (isSpam) {
+  // Silent drop only for bot signals a real person won't trigger: hidden field or impossibly fast submit.
+  const isBot =
+    honeypot.length > 0 || (Number.isFinite(elapsed) && elapsed >= 0 && elapsed < 2.5);
+  if (isBot) {
     return isFormPost ? redirectTo(request, '#contact-sent') : respondJson(200, { ok: true });
   }
 
   if (!name || !contact || message.length < 4) {
-    if (isFormPost) {
-      return redirectTo(request, '#contact-error');
-    }
-    return respondJson(400, {
-      ok: false,
-      error: 'Please include your name, reply email, and a short message.',
-    });
+    return fail(400, 'Please include your name, reply email, and a short message.');
+  }
+
+  // Limits a real person can hit return a visible error instead of a silent fake success.
+  const combined = `${name} ${contact} ${message}`;
+  const linkCount = (combined.match(/https?:\/\//gi) || []).length;
+  if (combined.length > 8000 || linkCount > 3 || /\[url=|\[link=|<a\s+href=/i.test(combined)) {
+    return fail(
+      400,
+      'Please keep the note under 8,000 characters and three links, or email komal@revhance.com directly.'
+    );
   }
 
   const apiKey = env && env.RESEND_API_KEY;
@@ -96,13 +103,14 @@ export async function onRequest(context) {
   const fromEmail = (env && env.CONTACT_FROM) || 'komalgill.ca <contact@komalgill.ca>';
 
   if (!apiKey) {
-    return respondJson(503, {
-      ok: false,
-      error: 'Direct email delivery is not configured yet. Please email komal@revhance.com directly.',
-    });
+    return fail(
+      503,
+      'Direct email delivery is not configured yet. Please email komal@revhance.com directly.'
+    );
   }
 
-  const subject = `[komalgill.ca] Note from ${name.slice(0, 80)}`;
+  const safeName = name.replace(/[\u0000-\u001f\u007f]+/g, ' ').slice(0, 80);
+  const subject = `[komalgill.ca] Note from ${safeName}`;
   const textBody = [
     `Name: ${name}`,
     `Reply contact: ${contact}`,
@@ -134,17 +142,11 @@ export async function onRequest(context) {
     });
 
     if (!res.ok) {
-      return respondJson(502, {
-        ok: false,
-        error: 'Could not deliver note right now. Please email komal@revhance.com directly.',
-      });
+      return fail(502, 'Could not deliver note right now. Please email komal@revhance.com directly.');
     }
 
     return isFormPost ? redirectTo(request, '#contact-sent') : respondJson(200, { ok: true });
   } catch {
-    return respondJson(502, {
-      ok: false,
-      error: 'Could not deliver note right now. Please email komal@revhance.com directly.',
-    });
+    return fail(502, 'Could not deliver note right now. Please email komal@revhance.com directly.');
   }
 }

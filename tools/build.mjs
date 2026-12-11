@@ -165,8 +165,9 @@ function renderHead({
   <meta name="robots" content="${robots}">
   <meta name="theme-color" content="#F5F2EB">
 ${canonicalUrl ? `  <link rel="canonical" href="${esc(canonicalUrl)}">\n` : ''}  <link rel="icon" href="/icon.svg" type="image/svg+xml">
-  <link rel="alternate" type="application/rss+xml" title="${esc(site.person.name)} — Field Notes" href="/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="${esc(site.person.name)} — Notes" href="/feed.xml">
   <link rel="preload" href="/assets/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
   <meta property="og:site_name" content="${esc(site.person.name)}">
   <meta property="og:type" content="${esc(ogType)}">
@@ -176,7 +177,7 @@ ${canonicalUrl ? `  <meta property="og:url" content="${esc(canonicalUrl)}">\n` :
   <meta property="og:image" content="${esc(ogImageUrl)}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Komal Gill — Founder of Revhance Inc., with sunlit fluted Starphire glass refracting caustics over honed travertine.">
+  <meta property="og:image:alt" content="Komal Gill — Founder of Revhance Inc., with fluted low-iron glass refracting daylight over travertine.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(description)}">
@@ -195,7 +196,8 @@ function renderSubpageHeader(site, active = '') {
         <a class="top-nav-link" href="/notes"${active === 'notes' ? ' aria-current="page"' : ''}>Notes</a>
         <a class="top-nav-link" href="/#contact">Contact</a>
       </nav>
-      <div class="datum" aria-label="Location: ${esc(site.person.location.city)}, ${esc(site.person.location.shortCoord)}">
+      <div class="datum">
+        <span class="sr-only">Location: </span>
         <span>${esc(site.person.location.city)}</span>
         <span class="datum-sep" aria-hidden="true">&middot;</span>
         <span class="datum-coord">${esc(site.person.location.shortCoord)}</span>
@@ -222,6 +224,7 @@ function renderFooter(site) {
 
 function buildHomeJsonLd(site) {
   const domain = site.domain.replace(/\/$/, '');
+  const orgId = site.studio.organizationId || `${site.studio.url.replace(/\/$/, '')}/#organization`;
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -230,7 +233,7 @@ function buildHomeJsonLd(site) {
         '@id': `${domain}/#person`,
         name: site.person.name,
         url: `${domain}/`,
-        jobTitle: site.person.role,
+        jobTitle: 'Founder',
         description: site.person.bio,
         email: `mailto:${site.person.email}`,
         address: {
@@ -239,13 +242,11 @@ function buildHomeJsonLd(site) {
           addressRegion: site.person.location.region,
           addressCountry: site.person.location.countryCode,
         },
-        founder: { '@id': `${domain}/#org` },
-        worksFor: { '@id': `${domain}/#org` },
-        sameAs: [site.person.github.url, `${site.studio.url}/`],
+        sameAs: [site.person.github.url],
       },
       {
         '@type': 'Organization',
-        '@id': `${domain}/#org`,
+        '@id': orgId,
         name: site.studio.name,
         url: `${site.studio.url}/`,
         description: site.studio.summary,
@@ -274,7 +275,7 @@ function buildHomeJsonLd(site) {
       {
         '@type': 'ItemList',
         '@id': `${domain}/#works`,
-        name: `Selected Software by ${site.person.name}`,
+        name: `Software by ${site.person.name}`,
         numberOfItems: site.works.length,
         itemListElement: site.works.map((w, idx) => ({
           '@type': 'ListItem',
@@ -287,7 +288,7 @@ function buildHomeJsonLd(site) {
             applicationCategory: w.applicationCategory,
             description: w.summary,
             author: { '@id': `${domain}/#person` },
-            publisher: { '@id': `${domain}/#org` },
+            publisher: { '@id': orgId },
           },
         })),
       },
@@ -380,7 +381,8 @@ function buildHomeHtml(site, notes, assets) {
           <a class="top-nav-link" href="/notes">Notes</a>
           <a class="top-nav-link" href="#contact">Contact</a>
         </nav>
-        <div class="datum" aria-label="Location: ${esc(site.person.location.city)}, ${esc(site.person.location.shortCoord)}">
+        <div class="datum">
+          <span class="sr-only">Location: </span>
           <span>${esc(site.person.location.city)}</span>
           <span class="datum-sep" aria-hidden="true">&middot;</span>
           <span class="datum-coord">${esc(site.person.location.shortCoord)}</span>
@@ -394,24 +396,21 @@ function buildHomeHtml(site, notes, assets) {
             Founder of
             <a class="inline-studio" href="${esc(site.studio.url)}" target="_blank" rel="noopener noreferrer">${esc(site.studio.name)}</a>
           </p>
-          <p class="craft-line">${esc(site.person.craftLine)}</p>
-          <p class="pronunciation-cue" aria-label="Pronounced ${esc(site.person.pronunciation.respelling)}">${esc(site.person.pronunciation.ipa)}</p>
+          <p class="craft-line">${site.person.craftLine
+            .split(/(?<=\.)\s+/)
+            .map((part) => `<span>${esc(part)}</span>`)
+            .join(' ')}</p>
+          <p class="pronunciation-cue"><span class="sr-only">Pronounced ${esc(site.person.pronunciation.respelling)}: </span>${esc(site.person.pronunciation.ipa)}</p>
         </div>
       </div>
 
       <div class="bottom-rail">
         <nav class="primary-links" aria-label="Quick links">
-          <button
-            type="button"
-            class="rail-link"
-            id="works-trigger"
-            aria-haspopup="dialog"
-            aria-expanded="false"
-            aria-controls="works-drawer"
-          >
+          <a class="rail-link" id="works-trigger" href="#works">
             <span>Works</span>
-            <span class="link-count" aria-label="${site.works.length} software works">${workCount}</span>
-          </button>
+            <span class="link-count" aria-hidden="true">${workCount}</span>
+            <span class="sr-only">(${site.works.length} software works)</span>
+          </a>
 
           <a class="rail-link" href="${esc(site.studio.url)}" target="_blank" rel="noopener noreferrer">
             <span>${esc(site.studio.name)}</span>
@@ -434,8 +433,8 @@ function buildHomeHtml(site, notes, assets) {
             type="button"
             class="motion-toggle"
             id="motion-toggle"
-            aria-pressed="false"
-            aria-label="Pause daylight motion"
+            aria-pressed="true"
+            aria-label="Daylight motion"
           >
             <span class="motion-dot" aria-hidden="true"></span>
             <span id="motion-label">Daylight</span>
@@ -457,7 +456,7 @@ function buildHomeHtml(site, notes, assets) {
     >
       <div class="drawer-header">
         <div class="drawer-heading">
-          <h2 class="drawer-title" id="works-drawer-title">Selected Works</h2>
+          <h2 class="drawer-title" id="works-drawer-title">Works</h2>
           <span class="drawer-count">${workCount}</span>
         </div>
         <button type="button" class="drawer-close" id="works-close" aria-label="Close works panel">
@@ -466,7 +465,7 @@ function buildHomeHtml(site, notes, assets) {
         </button>
       </div>
       <p class="drawer-intro">
-        Native Apple apps and local-first software built independently at ${esc(site.studio.name)}
+        Native Apple apps and local-first software built at ${esc(site.studio.name)}
       </p>
       <ol class="drawer-works-list">
 ${drawerWorks}
@@ -482,8 +481,8 @@ ${drawerWorks}
     <section class="band band--first" id="works" aria-labelledby="works-heading">
       <div class="band-head">
         <div>
-          <p class="band-kicker">01 &middot; Selected Works</p>
-          <h2 class="band-title" id="works-heading">Independent studio &amp; shipped software</h2>
+          <p class="band-kicker">01 &middot; Works</p>
+          <h2 class="band-title" id="works-heading">Shipped software</h2>
         </div>
         <a class="band-action" href="${esc(site.person.github.url)}" target="_blank" rel="noopener noreferrer">
           github.com/${esc(site.person.github.handle)} &#8599;
@@ -492,7 +491,7 @@ ${drawerWorks}
 
       <div class="studio-plinth">
         <div>
-          <p class="studio-plinth-label">Studio &middot; ${esc(site.studio.location)}</p>
+          <p class="studio-plinth-label">Company &middot; ${esc(site.studio.location)}</p>
           <h3>${esc(site.studio.name)}</h3>
           <p>${esc(site.studio.summary)} Home to the native Apple apps and local-first tools listed below.</p>
         </div>
@@ -509,8 +508,8 @@ ${workRows}
     <section class="band" id="notes" aria-labelledby="notes-heading">
       <div class="band-head">
         <div>
-          <p class="band-kicker">02 &middot; Field Notes</p>
-          <h2 class="band-title" id="notes-heading">Writing on software &amp; craft</h2>
+          <p class="band-kicker">02 &middot; Notes</p>
+          <h2 class="band-title" id="notes-heading">Writing on software</h2>
         </div>
         <a class="band-action" href="/notes">All notes &rarr;</a>
       </div>
@@ -523,8 +522,8 @@ ${noteRows}
     <section class="band" id="contact" aria-labelledby="contact-heading">
       <div class="band-head">
         <div>
-          <p class="band-kicker">03 &middot; Direct Contact</p>
-          <h2 class="band-title" id="contact-heading">Reach Komal directly</h2>
+          <p class="band-kicker">03 &middot; Contact</p>
+          <h2 class="band-title" id="contact-heading">Get in touch</h2>
         </div>
       </div>
 
@@ -546,7 +545,7 @@ ${noteRows}
               </span>
             </li>
             <li class="contact-channel">
-              <span class="channel-label">Studio</span>
+              <span class="channel-label">Company</span>
               <span class="channel-value">
                 <a href="${esc(site.studio.url)}" target="_blank" rel="noopener noreferrer">${esc(hostLabel(site.studio.url))} &#8599;</a>
               </span>
@@ -568,13 +567,15 @@ ${noteRows}
             <textarea id="contact-message" name="message" required></textarea>
           </div>
           <div class="hp-trap" aria-hidden="true">
-            <label for="contact-company">Company URL</label>
-            <input id="contact-company" name="company_url" type="text" tabindex="-1" autocomplete="off">
+            <label for="contact-hp">Leave this field empty</label>
+            <input id="contact-hp" name="kg_hp" type="text" tabindex="-1" autocomplete="off">
             <input name="form_elapsed_s" type="hidden" value="5">
           </div>
           <div class="form-actions">
             <button type="submit" class="submit-btn" id="contact-submit">Send note</button>
             <p class="form-status" id="contact-status" role="status" aria-live="polite"></p>
+            <p class="form-status form-note is-success" id="contact-sent">Received. Thank you, I'll reply soon.</p>
+            <p class="form-status form-note is-error" id="contact-error">That didn't send. Check your name, reply email, and message, or email ${esc(site.person.email)}.</p>
           </div>
         </form>
       </div>
@@ -594,8 +595,8 @@ function buildNotesIndexHtml(site, notes, assets) {
     '@type': 'CollectionPage',
     '@id': `${domain}/notes#webpage`,
     url: `${domain}/notes`,
-    name: `Field Notes — ${site.person.name}`,
-    description: `Technical and design essays by ${site.person.name} on local-first software, design craft, and solo studio operations.`,
+    name: `Notes — ${site.person.name}`,
+    description: `Notes by ${site.person.name} on local-first software, blank-page design runs, and running solo projects.`,
     isPartOf: { '@id': `${domain}/#website` },
     author: { '@id': `${domain}/#person` },
   };
@@ -617,8 +618,8 @@ function buildNotesIndexHtml(site, notes, assets) {
 
   const head = renderHead({
     site,
-    title: `Field Notes — ${site.person.name}`,
-    description: `Technical and design essays by ${site.person.name} on local-first software, blank-page design runs, and solo studio operations.`,
+    title: `Notes — ${site.person.name}`,
+    description: `Notes by ${site.person.name} on local-first software, blank-page design runs, and running solo projects.`,
     canonicalPath: '/notes',
     cssPath: assets.cssPath,
     jsPath: assets.jsPath,
@@ -635,7 +636,7 @@ ${renderSubpageHeader(site, 'notes')}
       <p class="breadcrumb"><a href="/">Home</a> / Notes</p>
       <div class="band-head">
         <div>
-          <h1 class="band-title">Field Notes</h1>
+          <h1 class="band-title">Notes</h1>
         </div>
         <a class="band-action" href="/feed.xml">RSS Feed</a>
       </div>
@@ -655,7 +656,7 @@ function buildNoteArticleHtml(site, note, prevNote, nextNote, assets) {
   const domain = site.domain.replace(/\/$/, '');
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'TechArticle',
+    '@type': 'BlogPosting',
     '@id': `${domain}/notes/${note.slug}#article`,
     url: `${domain}/notes/${note.slug}`,
     headline: note.title,
@@ -710,8 +711,8 @@ ${note.bodyHtml}
       </div>
 
       <nav class="article-nav" aria-label="Note navigation">
-        ${prevNote ? `<a href="/notes/${esc(prevNote.slug)}">&larr; ${esc(prevNote.title)}</a>` : '<a href="/notes">&larr; All Field Notes</a>'}
-        ${nextNote ? `<a href="/notes/${esc(nextNote.slug)}">${esc(nextNote.title)} &rarr;</a>` : '<a href="/#contact">Contact Komal &rarr;</a>'}
+        ${prevNote ? `<a href="/notes/${esc(prevNote.slug)}">&larr; ${esc(prevNote.title)}</a>` : '<a href="/notes">&larr; All notes</a>'}
+        ${nextNote ? `<a href="/notes/${esc(nextNote.slug)}">${esc(nextNote.title)} &rarr;</a>` : '<a href="/#contact">Get in touch &rarr;</a>'}
       </nav>
     </article>
   </main>
@@ -757,16 +758,15 @@ ${renderSubpageHeader(site, 'colophon')}
     <h1 class="article-title">Colophon</h1>
     <div class="prose">
       <p>
-        <code>${esc(host)}</code> is published as a living monograph backed by one canonical data kernel
-        (<code>content/site.json</code> and plain Markdown notes) and self-contained static Editions with zero
-        framework dependencies.
+        <code>${esc(host)}</code> is a static site built from one JSON file (<code>content/site.json</code>) and
+        plain Markdown notes, with zero framework dependencies.
       </p>
     </div>
 
     <dl class="spec-list">
       <div class="spec-row">
         <dt>Current Edition</dt>
-        <dd>Edition ${esc(site.colophon.edition)} &mdash; <strong>${esc(site.colophon.editionName)}</strong> (${esc(site.colophon.date)}). Real-time WebGL2 raymarched fluted Starphire glass and coupled Jacobian caustics over honed travertine, degrading cleanly to pure CSS and static HTML.</dd>
+        <dd>Edition ${esc(site.colophon.edition)} &mdash; <strong>${esc(site.colophon.editionName)}</strong> (${esc(site.colophon.date)}). A WebGL2 shader of fluted low-iron glass in daylight, with a pure-CSS fallback.</dd>
       </div>
       <div class="spec-row">
         <dt>Division of labor</dt>
@@ -795,8 +795,8 @@ ${renderSubpageHeader(site, 'colophon')}
       <div class="spec-row">
         <dt>Privacy &amp; security</dt>
         <dd>
-          Zero analytics, zero cookies, zero third-party network requests. Served under a strict Content Security
-          Policy with zero inline scripts or inline styles. Machine-readable summary available at
+          No analytics, cookies, or third-party network requests. Served under a strict Content Security
+          Policy with no inline scripts or inline styles. Machine-readable summary at
           <a href="/llms.txt">/llms.txt</a>.
         </dd>
       </div>
@@ -855,14 +855,14 @@ function buildLlmsTxt(site, notes) {
     `- GitHub: ${site.person.github.url}`,
     `- Contact: ${site.person.email}`,
     '',
-    '## Selected Works',
+    '## Works',
     '',
     ...site.works.map(
       (w) =>
-        `- **${w.name}** (${w.medium}) — ${w.url}\n  ${w.summary} Network requirement: ${w.needsNetworkFor}`
+        `- [${w.name}](${w.url}): ${w.medium}. ${w.summary} Network: ${w.needsNetworkFor}`
     ),
     '',
-    '## Field Notes',
+    '## Notes',
     '',
     ...notes.map(
       (n) => `- [${n.title}](${domain}/notes/${n.slug}) (${n.date}) — ${n.summary}`
@@ -870,10 +870,10 @@ function buildLlmsTxt(site, notes) {
     '',
     '## Key Pages',
     '',
-    `- Home: ${domain}/`,
-    `- Notes Index: ${domain}/notes`,
-    `- Colophon: ${domain}/colophon`,
-    `- RSS Feed: ${domain}/feed.xml`,
+    `- [Home](${domain}/)`,
+    `- [Notes](${domain}/notes)`,
+    `- [Colophon](${domain}/colophon)`,
+    `- [RSS Feed](${domain}/feed.xml)`,
     '',
   ];
   return lines.join('\n');
@@ -917,7 +917,7 @@ function buildFeedXml(site, notes) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>${esc(site.person.name)} — Field Notes</title>
+    <title>${esc(site.person.name)} — Notes</title>
     <link>${domain}/notes</link>
     <description>${esc(site.person.bio)}</description>
     <language>en-ca</language>
@@ -955,7 +955,12 @@ https://:branch.komalgill.pages.dev/*
   Cache-Control: public, max-age=0, must-revalidate
 
 /assets/*
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
+
+/assets/fonts/*
+  ! Cache-Control
+  Cache-Control: public, max-age=604800
 `;
 }
 

@@ -51,15 +51,6 @@
     const startedAt = Date.now();
     const elapsedInput = contactForm.querySelector('input[name="form_elapsed_s"]');
 
-    // Show clean feedback if returned from zero-JS form POST redirect
-    if (window.location.hash === '#contact-sent') {
-      contactStatus.textContent = 'Received — thank you. Komal will reply soon.';
-      contactStatus.classList.add('is-success');
-    } else if (window.location.hash === '#contact-error') {
-      contactStatus.textContent = 'Please include your name, reply email, and a short message.';
-      contactStatus.classList.add('is-error');
-    }
-
     contactForm.addEventListener('submit', async (event) => {
       event.preventDefault();
       contactStatus.classList.remove('is-error', 'is-success');
@@ -72,7 +63,7 @@
         name: String(formData.get('name') || '').trim(),
         contact: String(formData.get('contact') || '').trim(),
         message: String(formData.get('message') || '').trim(),
-        company_url: String(formData.get('company_url') || '').trim(),
+        kg_hp: String(formData.get('kg_hp') || '').trim(),
         form_elapsed_s: elapsedSec,
       };
 
@@ -105,7 +96,7 @@
           contactForm.reset();
           contactStatus.textContent = data.standIn
             ? 'Local preview accepted (stand-in endpoint — nothing was sent).'
-            : 'Sent. Thank you — Komal will reply directly.';
+            : "Sent. Thank you — I'll reply soon.";
           contactStatus.classList.add('is-success');
         } else {
           contactStatus.textContent =
@@ -162,7 +153,22 @@
     // Adaptive DPR guard
     dprCap: 2.0,
     slowFrames: 0,
+    crawlFrames: 0,
   };
+
+  const glState = {
+    gl: null,
+    program: null,
+    vao: null,
+    uniforms: null,
+    ready: false,
+    width: 0,
+    height: 0,
+  };
+
+  const outsideDrawer = Array.from(
+    document.querySelectorAll('.skip-link, .gallery-frame, #main, .site-footer')
+  );
 
   function setDrawerOpen(open) {
     if (!worksDrawer || !worksTrigger || state.drawerOpen === open) return;
@@ -170,17 +176,21 @@
     hero.classList.toggle('is-drawer-open', open);
     root.classList.toggle('has-drawer-open', open);
     worksTrigger.setAttribute('aria-expanded', String(open));
-    worksDrawer.setAttribute('aria-hidden', String(!open));
     if (drawerBackdrop) drawerBackdrop.setAttribute('aria-hidden', String(!open));
+    outsideDrawer.forEach((el) => {
+      el.inert = open;
+    });
 
     if (open) {
       worksDrawer.removeAttribute('inert');
+      worksDrawer.setAttribute('aria-hidden', 'false');
       state.targetHarmonic = 0.24;
       if (worksClose) worksClose.focus({ preventScroll: true });
     } else {
-      worksDrawer.setAttribute('inert', '');
-      state.targetHarmonic = 0.0;
       worksTrigger.focus({ preventScroll: true });
+      worksDrawer.setAttribute('inert', '');
+      worksDrawer.setAttribute('aria-hidden', 'true');
+      state.targetHarmonic = 0.0;
     }
 
     if (shouldRenderSingleFrame()) {
@@ -189,13 +199,33 @@
   }
 
   if (worksTrigger) {
-    worksTrigger.addEventListener('click', () => setDrawerOpen(!state.drawerOpen));
+    worksTrigger.setAttribute('role', 'button');
+    worksTrigger.setAttribute('aria-haspopup', 'dialog');
+    worksTrigger.setAttribute('aria-expanded', 'false');
+    worksTrigger.setAttribute('aria-controls', 'works-drawer');
+    worksTrigger.addEventListener('click', (event) => {
+      event.preventDefault();
+      setDrawerOpen(!state.drawerOpen);
+    });
+    worksTrigger.addEventListener('keydown', (event) => {
+      if (event.key === ' ') {
+        event.preventDefault();
+        setDrawerOpen(!state.drawerOpen);
+      }
+    });
   }
   if (worksClose) {
     worksClose.addEventListener('click', () => setDrawerOpen(false));
   }
   if (drawerBackdrop) {
     drawerBackdrop.addEventListener('click', () => setDrawerOpen(false));
+  }
+  if (worksDrawer) {
+    worksDrawer.addEventListener('click', (event) => {
+      if (event.target && event.target.closest('a[href^="#"]')) {
+        setDrawerOpen(false);
+      }
+    });
   }
 
   window.addEventListener('keydown', (event) => {
@@ -233,13 +263,10 @@
 
   function updateMotionUI() {
     if (!motionToggle || !motionLabel) return;
-    const paused = state.reducedMotion || state.userPaused;
-    motionToggle.setAttribute('aria-pressed', String(paused));
-    motionToggle.setAttribute(
-      'aria-label',
-      paused ? 'Resume daylight motion' : 'Pause daylight motion'
-    );
-    motionLabel.textContent = paused ? 'Still' : 'Daylight';
+    const active = !state.reducedMotion && !state.userPaused;
+    motionToggle.setAttribute('aria-pressed', String(active));
+    motionToggle.setAttribute('aria-label', 'Daylight motion');
+    motionLabel.textContent = 'Daylight';
   }
 
   if (motionToggle) {
@@ -276,6 +303,7 @@
 
   // Scroll-coupled refraction & off-screen GPU sleep
   function updateScrollProgress() {
+    if (state.reducedMotion) return;
     const heroH = Math.max(1, hero.offsetHeight || window.innerHeight || 1);
     const y = window.scrollY || 0;
     state.targetScroll = Math.max(0, Math.min(1, y / heroH));
@@ -348,7 +376,7 @@
   );
 
   /* ==========================================================================
-     WebGL2 Optical Raymarcher — Fluted Starphire Glass & Coupled Caustics
+     WebGL2 Optical Raymarcher — Fluted Low-Iron Glass & Coupled Caustics
      ========================================================================== */
 
   const VERTEX_SRC = `#version 300 es
@@ -839,16 +867,6 @@
     }
   `;
 
-  const glState = {
-    gl: null,
-    program: null,
-    vao: null,
-    uniforms: null,
-    ready: false,
-    width: 0,
-    height: 0,
-  };
-
   function compileShader(gl, type, source) {
     const shader = gl.createShader(type);
     if (!shader) return null;
@@ -869,7 +887,6 @@
         antialias: false,
         depth: false,
         stencil: false,
-        powerPreference: 'high-performance',
         preserveDrawingBuffer: false,
       });
     } catch {
@@ -919,24 +936,24 @@
       rippleAmp: gl.getUniformLocation(program, 'u_rippleAmp'),
     };
     glState.ready = true;
-
-    canvas.addEventListener('webglcontextlost', (event) => {
-      event.preventDefault();
-      glState.ready = false;
-      root.classList.remove('has-webgl');
-      stopLoop();
-    });
-
-    canvas.addEventListener('webglcontextrestored', () => {
-      if (initWebGL()) {
-        resizeCanvas();
-        root.classList.add('has-webgl');
-        syncLoopState();
-      }
-    });
-
     return true;
   }
+
+  canvas.addEventListener('webglcontextlost', (event) => {
+    event.preventDefault();
+    glState.ready = false;
+    root.classList.remove('has-webgl');
+    stopLoop();
+  });
+
+  canvas.addEventListener('webglcontextrestored', () => {
+    if (initWebGL()) {
+      resizeCanvas();
+      renderFrame(0);
+      root.classList.add('has-webgl');
+      syncLoopState();
+    }
+  });
 
   function resizeCanvas() {
     if (!glState.ready) return;
@@ -995,12 +1012,23 @@
     const rawDt = state.lastTime ? (now - state.lastTime) * 0.001 : 0.016;
     state.lastTime = now;
 
-    if (rawDt > 0.028 && state.dprCap > 1.25) {
+    if (rawDt > 0.045) state.crawlFrames += 1;
+    else if (state.crawlFrames > 0) state.crawlFrames -= 1;
+
+    if (rawDt > 0.028) {
       state.slowFrames += 1;
       if (state.slowFrames > 14) {
-        state.dprCap = Math.max(1.25, state.dprCap - 0.25);
         state.slowFrames = 0;
-        resizeCanvas();
+        const effective = Math.min(window.devicePixelRatio || 1, state.dprCap);
+        if (effective > 1.25) {
+          state.dprCap = Math.max(1.25, effective - 0.25);
+          resizeCanvas();
+        } else if (state.crawlFrames > 20) {
+          stopLoop();
+          glState.ready = false;
+          root.classList.remove('has-webgl');
+          return;
+        }
       }
     } else if (state.slowFrames > 0) {
       state.slowFrames -= 1;

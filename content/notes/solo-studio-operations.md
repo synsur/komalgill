@@ -12,9 +12,9 @@ Left alone, small failures pile up without making noise: a scheduled job starts 
 
 ## One uniform interface across every repo
 
-The change that helped most across my studio was making every project expose the same small CLI contract: current health, items waiting on a decision, dry-run execution by default, and an audit log of any external write.
+The change that helped most across my projects was making every repo expose the same small CLI contract: current health, items waiting on a decision, dry-run execution by default, and an audit log of any external write.
 
-Once every project answers the same five commands, checking the whole studio takes thirty seconds instead of remembering seven different folder layouts and scripts.
+Once every project answers the same four commands, checking everything takes thirty seconds instead of remembering seven different folder layouts and scripts.
 
 ## Keep "paused" separate from "broken"
 

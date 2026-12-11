@@ -7,7 +7,7 @@
 @font-face {
   font-family: 'Newsreader';
   src: url('/assets/fonts/newsreader-normal.woff2') format('woff2');
-  font-weight: 200 800;
+  font-weight: 400 700;
   font-style: normal;
   font-display: swap;
 }
@@ -15,7 +15,7 @@
 @font-face {
   font-family: 'Newsreader';
   src: url('/assets/fonts/newsreader-italic.woff2') format('woff2');
-  font-weight: 200 800;
+  font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
@@ -23,7 +23,7 @@
 @font-face {
   font-family: 'Archivo';
   src: url('/assets/fonts/archivo-variable.woff2') format('woff2');
-  font-weight: 100 900;
+  font-weight: 400 700;
   font-style: normal;
   font-display: swap;
 }
@@ -39,7 +39,7 @@
   --ink-muted: #655E54;
   --hairline: rgba(22, 21, 19, 0.11);
   --hairline-strong: rgba(22, 21, 19, 0.25);
-  --sun-accent: #8F6D39;
+  --sun-accent: #876633;
   --status-ok: #1B6449;
   --status-err: #A8301B;
   --ease-arch: cubic-bezier(0.22, 1, 0.36, 1);
@@ -134,8 +134,6 @@ a {
 .meridian-hero {
   position: relative;
   width: 100%;
-  height: 100vh;
-  height: 100svh;
   min-height: 620px;
   overflow: hidden;
   background-color: var(--stone-bg);
@@ -263,13 +261,15 @@ html.has-webgl .fallback-scene {
 
 /* Hero Foreground Chrome */
 .gallery-frame {
+  --ink-muted: #4A453D;
+  --ink-secondary: #443F37;
   position: relative;
   z-index: 2;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto 1fr auto;
   width: 100%;
-  height: 100%;
+  min-height: max(620px, 100svh);
   padding:
     max(22px, clamp(22px, 3vw, 40px), env(safe-area-inset-top))
     max(24px, var(--gutter), env(safe-area-inset-right))
@@ -296,6 +296,7 @@ html.has-webgl .fallback-scene {
 .monogram {
   display: inline-flex;
   align-items: center;
+  min-width: 44px;
   min-height: 44px;
   font-family: var(--font-serif);
   font-size: 1.05rem;
@@ -396,6 +397,10 @@ html.has-webgl .fallback-scene {
   font-size: clamp(0.875rem, 1vw, 0.95rem);
   color: var(--ink-secondary);
   letter-spacing: 0.005em;
+}
+
+.craft-line span {
+  display: inline-block;
 }
 
 .pronunciation-cue {
@@ -506,6 +511,10 @@ html.has-webgl .fallback-scene {
   transition: color 0.2s ease;
 }
 
+html:not(.has-webgl) .motion-toggle {
+  display: none;
+}
+
 .motion-toggle:hover {
   color: var(--ink-primary);
 }
@@ -518,7 +527,7 @@ html.has-webgl .fallback-scene {
   transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
-.motion-toggle[aria-pressed="true"] .motion-dot {
+.motion-toggle[aria-pressed="false"] .motion-dot {
   opacity: 0.32;
   transform: scale(0.85);
 }
@@ -549,7 +558,11 @@ html.has-webgl .fallback-scene {
   bottom: 0;
   z-index: 50;
   width: min(460px, 100vw);
-  padding: clamp(24px, 3vw, 36px);
+  padding:
+    max(clamp(24px, 3vw, 36px), env(safe-area-inset-top))
+    max(clamp(24px, 3vw, 36px), env(safe-area-inset-right))
+    max(clamp(24px, 3vw, 36px), env(safe-area-inset-bottom))
+    max(clamp(24px, 3vw, 36px), env(safe-area-inset-left));
   background: var(--stone-paper);
   border-left: 1px solid var(--hairline);
   display: flex;
@@ -698,7 +711,11 @@ html.has-webgl .fallback-scene {
 .monograph-shell {
   max-width: var(--container);
   margin: 0 auto;
-  padding: 0 max(24px, var(--gutter));
+  padding:
+    0
+    max(24px, var(--gutter), env(safe-area-inset-right))
+    0
+    max(24px, var(--gutter), env(safe-area-inset-left));
 }
 
 .band {
@@ -844,8 +861,11 @@ html.has-webgl .fallback-scene {
 
 .work-row-title {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: 6px;
+  min-height: 44px;
+  padding: 9px 0;
+  margin: -9px 0;
   font-family: var(--font-serif);
   font-size: 1.38rem;
   font-weight: 400;
@@ -937,6 +957,7 @@ html.has-webgl .fallback-scene {
   letter-spacing: 0.06em;
 }
 
+.note-row-main h2,
 .note-row-main h3 {
   margin: 0 0 6px;
   font-family: var(--font-serif);
@@ -947,6 +968,7 @@ html.has-webgl .fallback-scene {
   color: var(--ink-primary);
 }
 
+.note-row-link:hover .note-row-main h2,
 .note-row-link:hover .note-row-main h3 {
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -1028,8 +1050,9 @@ html.has-webgl .fallback-scene {
 }
 
 .copy-btn {
-  min-height: 36px;
-  padding: 0 11px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
   background: var(--stone-paper);
   border: 1px solid var(--hairline-strong);
   border-radius: 2px;
@@ -1078,7 +1101,7 @@ html.has-webgl .fallback-scene {
   padding: 10px 12px;
   background: var(--stone-surface);
   color: var(--ink-primary);
-  border: 1px solid var(--hairline-strong);
+  border: 1px solid rgba(22, 21, 19, 0.5);
   border-radius: 2px;
   font-family: var(--font-sans);
   font-size: 1rem;
@@ -1148,6 +1171,15 @@ html.has-webgl .fallback-scene {
   color: var(--status-err);
 }
 
+.form-note {
+  display: none;
+}
+
+.form-note:target {
+  display: block;
+  scroll-margin-top: 45vh;
+}
+
 /* ==========================================================================
    Subpages (/notes, /notes/<slug>, /colophon, /404)
    ========================================================================== */
@@ -1160,7 +1192,11 @@ html.has-webgl .fallback-scene {
 .subpage-header-inner {
   max-width: var(--container);
   margin: 0 auto;
-  padding: 14px max(24px, var(--gutter));
+  padding:
+    14px
+    max(24px, var(--gutter), env(safe-area-inset-right))
+    14px
+    max(24px, var(--gutter), env(safe-area-inset-left));
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1171,7 +1207,11 @@ html.has-webgl .fallback-scene {
 .article-shell {
   max-width: 760px;
   margin: 0 auto;
-  padding: clamp(44px, 6vw, 84px) max(24px, var(--gutter)) clamp(64px, 8vw, 108px);
+  padding:
+    clamp(44px, 6vw, 84px)
+    max(24px, var(--gutter), env(safe-area-inset-right))
+    clamp(64px, 8vw, 108px)
+    max(24px, var(--gutter), env(safe-area-inset-left));
 }
 
 .breadcrumb {
@@ -1326,7 +1366,11 @@ html.has-webgl .fallback-scene {
 .footer-inner {
   max-width: var(--container);
   margin: 0 auto;
-  padding: 28px max(24px, var(--gutter)) max(32px, env(safe-area-inset-bottom));
+  padding:
+    28px
+    max(24px, var(--gutter), env(safe-area-inset-right))
+    max(32px, env(safe-area-inset-bottom))
+    max(24px, var(--gutter), env(safe-area-inset-left));
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -1340,13 +1384,15 @@ html.has-webgl .fallback-scene {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 20px;
+  gap: 4px 12px;
 }
 
 .footer-links a {
   display: inline-flex;
   align-items: center;
+  min-width: 44px;
   min-height: 44px;
+  padding: 0 4px;
   text-decoration: none;
   color: var(--ink-secondary);
 }
@@ -1379,10 +1425,11 @@ html.has-webgl .fallback-scene {
 
 @media (max-width: 760px) {
   .meridian-hero {
-    min-height: 100svh;
+    min-height: 0;
   }
 
   .gallery-frame {
+    min-height: 100svh;
     padding:
       max(16px, env(safe-area-inset-top))
       max(20px, env(safe-area-inset-right))
@@ -1463,6 +1510,17 @@ html.has-webgl .fallback-scene {
   }
 }
 
+@media (min-width: 761px) and (max-aspect-ratio: 1/1) {
+  .identity-region {
+    align-items: flex-end;
+    padding-bottom: 18px;
+  }
+
+  .identity-block {
+    max-width: 100%;
+  }
+}
+
 @media (max-width: 440px) {
   .datum-coord,
   .datum-sep {
@@ -1479,6 +1537,12 @@ html.has-webgl .fallback-scene {
 
   .rail-link {
     font-size: 0.8125rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .datum {
+    display: none;
   }
 }
 

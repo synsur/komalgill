@@ -1,8 +1,8 @@
 # komalgill.ca
 
-Canonical personal site for **Komal Gill** — founder of [Revhance Inc.](https://revhance.com) in Toronto, Canada.
+Personal site for **Komal Gill** — founder of [Revhance Inc.](https://revhance.com) in Toronto, Canada.
 
-**Live Edition:** Edition 01 — **Meridian Glass** (December 2026). Real-time WebGL2 raymarched fluted Starphire glass and coupled spectral caustics over honed travertine, built from one immutable `content/` kernel with zero frameworks and zero trackers.
+**Live Edition:** Edition 01 — **Meridian Glass** (December 2026). A WebGL2 shader of fluted low-iron glass in daylight with a pure-CSS fallback, generated from `content/site.json` and plain Markdown notes with zero frameworks and no trackers.
 
 ## Build & Local Preview
 
@@ -21,23 +21,27 @@ node tools/serve.mjs dist 4402 --lan
 
 ## Updating Content
 
-- Edit `content/site.json` to add a new app, update descriptions, or change links — then run `node tools/build.mjs`. Every surface (hero count, slide-over Works drawer, full catalogue, JSON-LD `@graph`, `/llms.txt`) updates automatically.
-- Add a new Markdown file with frontmatter to `content/notes/` — `node tools/build.mjs` automatically publishes `/notes/<slug>`, updates `/notes`, `/sitemap.xml`, `/feed.xml`, and `/llms.txt`.
+- Edit `content/site.json` to add an app, update descriptions, or change links — then run `node tools/build.mjs`. Every surface (hero count, slide-over Works drawer, full catalogue, JSON-LD `@graph`, `/llms.txt`) updates automatically.
+- Add a Markdown file with frontmatter to `content/notes/` — `node tools/build.mjs` publishes `/notes/<slug>` and updates `/notes`, `/sitemap.xml`, `/feed.xml`, and `/llms.txt`.
 
 ## Deploying to Cloudflare Pages
 
-1. Connect this repository to **Cloudflare Pages** (project name `komalgill`).
-2. Set **Build command:** `node tools/build.mjs`
-3. Set **Build output directory:** `dist`
-4. Attach custom domain `komalgill.ca` (and add a 301 Redirect Rule `www.komalgill.ca/*` → `https://komalgill.ca/$1`).
-5. Under **Pages → Settings → Environment variables**, set:
-   - `RESEND_API_KEY` — Resend API key for `POST /api/contact` (`functions/api/contact.js`)
+1. **Move DNS to Cloudflare nameservers:** Cloudflare Pages requires the zone on Cloudflare nameservers to attach an apex custom domain (`komalgill.ca`).
+2. **Create Pages project named exactly `komalgill`:** The host-scoped `X-Robots-Tag: noindex, nofollow` rules in `_headers` match `komalgill.pages.dev` and `:branch.komalgill.pages.dev`.
+   - **Build command:** `node tools/build.mjs`
+   - **Build output directory:** `dist`
+3. **Attach `komalgill.ca` and add a proxied `www` DNS record:** Add a proxied `CNAME` (or `AAAA 100::`) record for `www` so the Cloudflare 301 Redirect Rule `www.komalgill.ca/*` → `https://komalgill.ca/$1` fires.
+4. **Configure Resend DNS + Pages environment variables:** Add Resend's DKIM/SPF records on `komalgill.ca` before testing `POST /api/contact`, then set under **Pages → Settings → Environment variables**:
+   - `RESEND_API_KEY` — Resend API key
    - `CONTACT_TO` — `komal@revhance.com` (default)
    - `CONTACT_FROM` — verified sender on `komalgill.ca` (e.g. `komalgill.ca <contact@komalgill.ca>`)
-6. Under **Caching → Configuration**, set **Browser Cache TTL** to **Respect Existing Headers**, and confirm Cloudflare Bot Fight / AI Scrapers settings do not block `OAI-SearchBot`, `PerplexityBot`, or `Claude-SearchBot`.
-7. Submit `https://komalgill.ca/sitemap.xml` to Google Search Console and Bing Webmaster Tools.
+5. **Turn off Cloudflare Email Address Obfuscation** (Scrape Shield): Otherwise Cloudflare rewrites the visible email address in HTML and breaks zero-JS/crawler parity.
+6. **Add a Cloudflare rate-limiting rule on `/api/contact`:** e.g., 5 `POST` requests per 10 minutes per IP.
+7. **Enable HSTS once HTTPS is live:** Turn on HSTS in Cloudflare SSL/TLS Edge Certificates (or add `Strict-Transport-Security` to `/*` in `tools/build.mjs`).
+8. **Caching & AI crawlers:** Under **Caching → Configuration**, set **Browser Cache TTL** to **Respect Existing Headers**, verify Cloudflare Bot Fight / AI Scrapers settings do not block `OAI-SearchBot`, `PerplexityBot`, or `Claude-SearchBot`, and confirm no bot-challenge cookies are injected on normal page loads.
+9. **Search engines:** Submit `https://komalgill.ca/sitemap.xml` to Google Search Console and Bing Webmaster Tools.
 
 ## Archives & Future Editions
 
 - `EDITION_BRIEF.md` — Standing clean-room benchmark brief for Edition 02+.
-- `concepts/` and `concepts-r2/` — Archived Round 1 and Round 2 concept studies (not deployed).
+- `concepts/` and `concepts-r2/` — Archived concept studies (gitignored, not deployed).

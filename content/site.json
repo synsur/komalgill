@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-11T12:00:00-05:00",
+  "updatedAt": "2026-12-11T17:45:00-05:00",
   "dateModified": "2026-12-11",
   "domain": "https://komalgill.ca",
   "person": {
@@ -27,11 +27,12 @@
       "handle": "synsur",
       "url": "https://github.com/synsur"
     },
-    "contactPrompt": "Open to interesting problems, partnerships, sponsorships, or a quick hello."
+    "contactPrompt": "Email is the fastest way to reach me."
   },
   "studio": {
     "name": "Revhance Inc.",
     "url": "https://revhance.com",
+    "organizationId": "https://revhance.com/#organization",
     "location": "Canada",
     "summary": "Independent Canadian software and app development and publishing company."
   },
@@ -47,8 +48,8 @@
       "medium": "Swift · macOS",
       "status": "Out now",
       "year": 2026,
-      "summary": "An 8-pixel line resting at the right edge of your Mac. Keyboard-first tasks with zero trackers.",
-      "needsNetworkFor": "License check on first activation."
+      "summary": "An 8-pixel line resting at the left or right edge of your Mac. Pointer or keyboard tasks with zero trackers.",
+      "needsNetworkFor": "License activation and optional update checks."
     },
     {
       "id": "selfaudit",
@@ -75,8 +76,8 @@
       "medium": "Web · Audio & Video",
       "status": "Out now",
       "year": 2026,
-      "summary": "Browser studio for multi-syllable rhyme breakdowns and beat-intact vocal clean edits.",
-      "needsNetworkFor": "Optional Precision vocal separation and Stripe checkout."
+      "summary": "Browser rap lyric video maker for multi-syllable rhyme breakdowns and beat-intact vocal clean edits.",
+      "needsNetworkFor": "Optional account sign-in, Precision vocal separation, and Stripe checkout."
     },
     {
       "id": "pretrack",
@@ -99,12 +100,12 @@
       "url": "https://factful.app",
       "schemaType": "MobileApplication",
       "operatingSystem": "iOS, iPadOS",
-      "applicationCategory": "ReferenceApplication",
+      "applicationCategory": "EducationalApplication",
       "medium": "Swift · iOS & iPadOS",
       "status": "Out now",
       "year": 2026,
       "summary": "Verified, surprising facts for iPhone and iPad. Pull a page down to tear it off; every entry cites its source.",
-      "needsNetworkFor": "Syncing new verified fact packs."
+      "needsNetworkFor": "Nothing offline; only needed to open an external source link."
     },
     {
       "id": "vocabexpand",
@@ -117,21 +118,21 @@
       "medium": "Swift · iOS",
       "status": "Out now",
       "year": 2026,
-      "summary": "One crisp word a day with pronunciation drills and etymology. App Store Data Not Collected.",
+      "summary": "One word a day for iPhone. App Store Data Not Collected.",
       "needsNetworkFor": "Nothing after install."
     },
     {
       "id": "steppet",
       "catalogueNo": "07",
       "name": "StepPet",
-      "url": "https://revhance.com",
+      "url": "https://apps.apple.com/app/id6744852613",
       "schemaType": "MobileApplication",
       "operatingSystem": "iOS",
       "applicationCategory": "HealthApplication",
       "medium": "Swift · iOS",
       "status": "Out now",
       "year": 2026,
-      "summary": "Walking companion in Apple Health, Dynamic Island, and Lock Screen biomes. No accounts, no cloud health uploads.",
+      "summary": "Walking companion in Apple Health, Dynamic Island, Lock Screen widgets, and an illustrated biome. No accounts, no cloud health uploads.",
       "needsNetworkFor": "Nothing. Health data stays on-device."
     }
   ],

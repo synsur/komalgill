@@ -125,7 +125,7 @@ async function handleContact(req, send) {
   if (tooBig || JSON.stringify(body).length > 20000) {
     return answer(413, { ok: false, error: 'Message is too long.' });
   }
-  if (body.company_url) {
+  if (body.kg_hp) {
     return answer(200, { ok: true }, { 'X-Stand-In-Dropped': 'honeypot' });
   }
   const has = (v) => String(v ?? '').trim().length > 0;
