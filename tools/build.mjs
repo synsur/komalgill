@@ -1,4 +1,4 @@
-// Zero-dependency static build script for komalgill.com (Edition 01 — Meridian Glass)
+// Zero-dependency static build script for komalgill.ca (Edition 01 — Meridian Glass)
 // Usage: node tools/build.mjs
 
 import { createHash } from 'node:crypto';
@@ -724,13 +724,14 @@ ${renderFooter(site)}
 
 function buildColophonHtml(site, assets) {
   const domain = site.domain.replace(/\/$/, '');
+  const host = hostLabel(site.domain);
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
     '@id': `${domain}/colophon#webpage`,
     url: `${domain}/colophon`,
     name: `Colophon — ${site.person.name}`,
-    description: `How komalgill.com is built, its Editions protocol, authorship, typography, and zero-tracker architecture.`,
+    description: `How ${host} is built, its Editions protocol, authorship, typography, and zero-tracker architecture.`,
     isPartOf: { '@id': `${domain}/#website` },
     author: { '@id': `${domain}/#person` },
     dateModified: site.dateModified,
@@ -739,7 +740,7 @@ function buildColophonHtml(site, assets) {
   const head = renderHead({
     site,
     title: `Colophon — ${site.person.name}`,
-    description: `Edition 01 (Meridian Glass), authorship division of labor, typography licenses, and privacy architecture for komalgill.com.`,
+    description: `Edition 01 (Meridian Glass), authorship division of labor, typography licenses, and privacy architecture for ${host}.`,
     canonicalPath: '/colophon',
     cssPath: assets.cssPath,
     jsPath: assets.jsPath,
@@ -756,7 +757,7 @@ ${renderSubpageHeader(site, 'colophon')}
     <h1 class="article-title">Colophon</h1>
     <div class="prose">
       <p>
-        <code>komalgill.com</code> is published as a living monograph backed by one canonical data kernel
+        <code>${esc(host)}</code> is published as a living monograph backed by one canonical data kernel
         (<code>content/site.json</code> and plain Markdown notes) and self-contained static Editions with zero
         framework dependencies.
       </p>
@@ -809,10 +810,11 @@ ${renderFooter(site)}
 }
 
 function build404Html(site, assets) {
+  const host = hostLabel(site.domain);
   const head = renderHead({
     site,
     title: `Page not found — ${site.person.name}`,
-    description: `The page you requested could not be found on komalgill.com.`,
+    description: `The page you requested could not be found on ${host}.`,
     canonicalPath: null,
     cssPath: assets.cssPath,
     jsPath: assets.jsPath,

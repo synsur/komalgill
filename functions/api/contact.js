@@ -3,7 +3,7 @@
 // Environment variables (set in Cloudflare Pages → Settings → Environment variables):
 //   RESEND_API_KEY  — Resend API key for outbound delivery
 //   CONTACT_TO      — Destination email (defaults to komal@revhance.com)
-//   CONTACT_FROM    — Verified sender (e.g. "komalgill.com <contact@komalgill.com>")
+//   CONTACT_FROM    — Verified sender (e.g. "komalgill.ca <contact@komalgill.ca>")
 
 const JSON_HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
@@ -93,7 +93,7 @@ export async function onRequest(context) {
 
   const apiKey = env && env.RESEND_API_KEY;
   const toEmail = (env && env.CONTACT_TO) || 'komal@revhance.com';
-  const fromEmail = (env && env.CONTACT_FROM) || 'komalgill.com <contact@komalgill.com>';
+  const fromEmail = (env && env.CONTACT_FROM) || 'komalgill.ca <contact@komalgill.ca>';
 
   if (!apiKey) {
     return respondJson(503, {
@@ -102,7 +102,7 @@ export async function onRequest(context) {
     });
   }
 
-  const subject = `[komalgill.com] Note from ${name.slice(0, 80)}`;
+  const subject = `[komalgill.ca] Note from ${name.slice(0, 80)}`;
   const textBody = [
     `Name: ${name}`,
     `Reply contact: ${contact}`,
@@ -110,7 +110,7 @@ export async function onRequest(context) {
     message,
     '',
     '---',
-    'Sent via https://komalgill.com/#contact',
+    'Sent via https://komalgill.ca/#contact',
   ].join('\n');
 
   const payload = {

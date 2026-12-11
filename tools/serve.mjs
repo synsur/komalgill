@@ -1,4 +1,4 @@
-// Zero-dependency strict-CSP local preview server for komalgill.com concepts & builds.
+// Zero-dependency strict-CSP local preview server for komalgill.ca concepts & builds.
 // Usage:
 //   node tools/serve.mjs concepts 4400
 //   node tools/serve.mjs concepts 4400 --lan   (binds 0.0.0.0 so you can test on real iPhone Safari)

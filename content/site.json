@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "updatedAt": "2026-12-11T12:00:00-05:00",
   "dateModified": "2026-12-11",
-  "domain": "https://komalgill.com",
+  "domain": "https://komalgill.ca",
   "person": {
     "name": "Komal Gill",
     "pronunciation": {
@@ -142,7 +142,7 @@
     "footerLabel": "Colophon",
     "divisionOfLabor": "Komal Gill authored the content, canonical schema, engineering constraints, curation, selection, and final review. Edition 01 (Meridian Glass) was designed and built with a frontier AI model against the standing blank-page brief.",
     "promotionRule": "When a new frontier model releases, it builds fresh first screens against the same standing brief. A new Edition takes the live homepage only if it beats the incumbent blind across desktop and real iPhone Safari; otherwise it is archived as not promoted.",
-    "archiveSeoRule": "Archived Editions are frozen snapshots marked noindex, follow with rel=canonical pointing to https://komalgill.com/ so search and answer engines never quote stale facts.",
+    "archiveSeoRule": "Archived Editions are frozen snapshots marked noindex, follow with rel=canonical pointing to https://komalgill.ca/ so search and answer engines never quote stale facts.",
     "methodDisclosure": "Because live Editions are public on the web, future models may have trained on earlier Editions. That exposure is disclosed plainly whenever a new Edition is benchmarked."
   }
 }

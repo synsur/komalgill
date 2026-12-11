@@ -1,4 +1,4 @@
-# komalgill.com
+# komalgill.ca
 
 Canonical personal site for **Komal Gill** — founder of [Revhance Inc.](https://revhance.com) in Toronto, Canada.
 
@@ -29,13 +29,13 @@ node tools/serve.mjs dist 4402 --lan
 1. Connect this repository to **Cloudflare Pages** (project name `komalgill`).
 2. Set **Build command:** `node tools/build.mjs`
 3. Set **Build output directory:** `dist`
-4. Attach custom domain `komalgill.com` (and add a 301 Redirect Rule `www.komalgill.com/*` → `https://komalgill.com/$1`).
+4. Attach custom domain `komalgill.ca` (and add a 301 Redirect Rule `www.komalgill.ca/*` → `https://komalgill.ca/$1`).
 5. Under **Pages → Settings → Environment variables**, set:
    - `RESEND_API_KEY` — Resend API key for `POST /api/contact` (`functions/api/contact.js`)
    - `CONTACT_TO` — `komal@revhance.com` (default)
-   - `CONTACT_FROM` — verified sender on `komalgill.com` (e.g. `komalgill.com <contact@komalgill.com>`)
+   - `CONTACT_FROM` — verified sender on `komalgill.ca` (e.g. `komalgill.ca <contact@komalgill.ca>`)
 6. Under **Caching → Configuration**, set **Browser Cache TTL** to **Respect Existing Headers**, and confirm Cloudflare Bot Fight / AI Scrapers settings do not block `OAI-SearchBot`, `PerplexityBot`, or `Claude-SearchBot`.
-7. Submit `https://komalgill.com/sitemap.xml` to Google Search Console and Bing Webmaster Tools.
+7. Submit `https://komalgill.ca/sitemap.xml` to Google Search Console and Bing Webmaster Tools.
 
 ## Archives & Future Editions
 

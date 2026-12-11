@@ -1,6 +1,6 @@
-# komalgill.com — Standing Edition Brief
+# komalgill.ca — Standing Edition Brief
 
-This file is the standing benchmark brief for `komalgill.com`.
+This file is the standing benchmark brief for `komalgill.ca`.
 Every future Edition run reads ONLY `content/site.json` and this file. Do not inspect archived editions or sibling studio sites (`revhance.com`) before building first screens.
 
 ## 1. The Subject & Audience
@@ -26,7 +26,7 @@ Every Edition MUST obey these non-negotiable rules:
 - **Footer label:** Display `"Colophon"` (never `"Edition 01"` beside an empty archive) until Edition 02 exists.
 - **Authorship honesty:** Credit the true division of labor — Komal authored the content, schema, constraints, selection, and hand edits; the model designed and built the Edition.
 - **Blind incumbent gate:** A new model takes the live homepage only if it beats the incumbent blind across desktop and real iPhone Safari; otherwise archive as `not promoted`.
-- **Archive SEO hygiene:** Archived Editions are frozen, dated, marked `<meta name="robots" content="noindex, follow">`, and carry `<link rel="canonical" href="https://komalgill.com/">`.
+- **Archive SEO hygiene:** Archived Editions are frozen, dated, marked `<meta name="robots" content="noindex, follow">`, and carry `<link rel="canonical" href="https://komalgill.ca/">`.
 - **Method disclosure:** Live Editions are public, so later models may have trained on them; note this plainly in `/editions`.
 
 ## 5. Standing Creative Process (For Edition 02+)
