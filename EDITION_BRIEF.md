@@ -19,7 +19,7 @@ Every Edition MUST obey these non-negotiable rules:
 7. **Scales automatically:** Adding work #8 or new Field Notes to `content/site.json` must not break the composition.
 
 ## 3. Explicit Exclusions (Banned)
-- **Distinct from `revhance.com`:** No lacquer beads, particle tables, pouring animations, violet palette, DM Sans, or Unbounded.
+- **Distinct from `revhance.com` and Edition 01:** No fluted glass over travertine, no lacquer beads, no violet palette, no DM Sans / Unbounded / Newsreader / Archivo, and do not repeat Edition 01's axonometric drafting sheet, polycube dissection, or Routed Gothic lettering.
 - **Zero AI Slop:** No dark bento grids, neon/purple gradients, fake terminal boot animations, floating glass blobs, Liquid Glass loupes, pointer-as-torch reveals, vanity stat counters, buzzword bios, or scroll-jacking 2D cameras.
 
 ## 4. The Editions Protocol
@@ -31,4 +31,4 @@ Every Edition MUST obey these non-negotiable rules:
 
 ## 5. Standing Creative Process (For Edition 02+)
 1. Start with pure `100svh` blank-page first screens across opposing artistic leans (physical materiality & real optics, tactile/living physics, unconventional spatial/kinetic form) — holding full-site plumbing for the build phase.
-2. Judge blind against the live incumbent (**Edition 01 — Meridian Glass**) on both desktop and real iPhone Safari before promoting.
+2. Judge blind against the live incumbent (**Edition 01 — Assembly**) on both desktop and real iPhone Safari before promoting.

@@ -2,7 +2,7 @@
 slug: blank-page-design-runs
 number: FN 02
 title: Why long design briefs produce lookalike websites
-date: 2026-12-11
+date: 2026-12-12
 summary: Notes from redesigning revhance.com and komalgill.ca, and why separating visual exploration from engineering checklists changed the outcome.
 ---
 
@@ -20,7 +20,7 @@ That split the results wide open. One run turned into a table of lacquer beads t
 
 I ran into the exact same pattern building this site. Early prototypes tried to pack contact forms, forty-entry indexes, and single-app gimmicks into the first-screen round.
 
-Stepping back to pure full-viewport first screens fixed it quickly. Giving six blank-page model runs room to explore different mediums produced genuinely distinct options, from fluted low-iron glass (*Meridian Glass*) and an obsidian monolith to a rigid-body physical tray and an openworked chronometer (*Calibre KG-07*).
+Stepping back to pure full-viewport first screens fixed it quickly. Giving blank-page model runs room to explore different mediums produced genuinely distinct options — from fluted low-iron glass (*Meridian Glass*, which went on to become the studio site for [Revhance Inc.](https://revhance.com)) and an openworked chronometer (*Calibre KG-07*) to the axonometric drafting sheet (*Assembly*) running here.
 
 ## Bring the checklist back for the build
 

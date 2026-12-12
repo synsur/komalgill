@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-11T22:32:00-05:00",
-  "dateModified": "2026-12-11",
+  "updatedAt": "2026-12-12T13:10:00-05:00",
+  "dateModified": "2026-12-12",
   "domain": "https://komalgill.ca",
   "person": {
     "name": "Komal Gill",
@@ -33,8 +33,8 @@
     "name": "Revhance Inc.",
     "url": "https://revhance.com",
     "organizationId": "https://revhance.com/#organization",
-    "location": "Canada",
-    "summary": "Independent Canadian software and app development and publishing company."
+    "location": "Ontario, Canada",
+    "summary": "Independent software and app studio in Ontario, Canada."
   },
   "works": [
     {
@@ -46,9 +46,8 @@
       "operatingSystem": "iOS, iPadOS",
       "applicationCategory": "EducationalApplication",
       "medium": "Swift · iOS & iPadOS",
-      "status": "Out now",
       "year": 2025,
-      "summary": "Verified, surprising facts for iPhone and iPad. Pull a page down to tear it off; every entry cites its source."
+      "summary": "A page-a-day calendar of surprising, source-checked facts for iPhone and iPad. Pull a page down to tear it off; every entry cites its source."
     },
     {
       "id": "vocabexpand",
@@ -59,9 +58,8 @@
       "operatingSystem": "iOS",
       "applicationCategory": "EducationalApplication",
       "medium": "Swift · iOS",
-      "status": "Out now",
       "year": 2026,
-      "summary": "One word a day for iPhone. App Store Data Not Collected."
+      "summary": "One word a day for iPhone, with pronunciations across Cambridge, Longman, Dictionary.com, and American Heritage in US and UK English."
     },
     {
       "id": "verge",
@@ -72,9 +70,8 @@
       "operatingSystem": "macOS",
       "applicationCategory": "ProductivityApplication",
       "medium": "Swift · macOS",
-      "status": "Out now",
       "year": 2026,
-      "summary": "An 8-pixel line resting at the left or right edge of your Mac. Pointer or keyboard tasks with zero trackers."
+      "summary": "An always-visible to-do list for Mac resting as an 8-pixel line at the edge of your display. Tasks stay on your Mac — no account, no telemetry."
     },
     {
       "id": "selfaudit",
@@ -84,23 +81,21 @@
       "schemaType": "WebApplication",
       "operatingSystem": "Web",
       "applicationCategory": "FinanceApplication",
-      "medium": "Web · Local-first",
-      "status": "Out now",
+      "medium": "Web · Finance",
       "year": 2026,
-      "summary": "13 browser finance tools that parse bank statements and catch hidden subscriptions locally in Airplane Mode."
+      "summary": "13 browser personal-finance tools that parse bank statements and spot recurring charges locally in your tab — no uploads, no bank logins, works offline."
     },
     {
-      "id": "rhymecut",
+      "id": "steppet",
       "catalogueNo": "05",
-      "name": "RhymeCut",
-      "url": "https://rhymecut.com",
-      "schemaType": "WebApplication",
-      "operatingSystem": "Web",
-      "applicationCategory": "MultimediaApplication",
-      "medium": "Web · Audio & Video",
-      "status": "Out now",
-      "year": 2026,
-      "summary": "Browser lyric video studio for rhyme highlighting, clean kinetic captions, word-synced lyrics, and beat-intact clean edits."
+      "name": "StepPet",
+      "url": "https://apps.apple.com/app/id6744852613",
+      "schemaType": "MobileApplication",
+      "operatingSystem": "iOS",
+      "applicationCategory": "HealthApplication",
+      "medium": "Swift · iOS",
+      "year": 2025,
+      "summary": "Walking companion for iPhone in Apple Health, Dynamic Island, and Lock Screen widgets. Walk to hatch and evolve creatures across four realms."
     },
     {
       "id": "pretrack",
@@ -111,30 +106,28 @@
       "operatingSystem": "Web",
       "applicationCategory": "MultimediaApplication",
       "medium": "Web · Audio",
-      "status": "Out now",
       "year": 2026,
-      "summary": "Zero-upload browser audio prep: BPM and Auto-Tune key lock, Vocal Pocket EQ, and broken beat repair."
+      "summary": "Pre-session beat prep in one drop: detects tempo and key, repairs audio files that import silent, and carves vocal headroom. Works offline once loaded; no uploads."
     },
     {
-      "id": "steppet",
+      "id": "rhymecut",
       "catalogueNo": "07",
-      "name": "StepPet",
-      "url": "https://apps.apple.com/app/id6744852613",
-      "schemaType": "MobileApplication",
-      "operatingSystem": "iOS",
-      "applicationCategory": "HealthApplication",
-      "medium": "Swift · iOS",
-      "status": "Out now",
-      "year": 2025,
-      "summary": "Walking companion in Apple Health, Dynamic Island, Lock Screen widgets, and an illustrated biome."
+      "name": "RhymeCut",
+      "url": "https://rhymecut.com",
+      "schemaType": "WebApplication",
+      "operatingSystem": "Web",
+      "applicationCategory": "MultimediaApplication",
+      "medium": "Web · Lyric Video",
+      "year": 2026,
+      "summary": "Browser lyric video studio for rhyme-highlighted and clean kinetic 1080p MP4s, with optional Studio Precision for beat-intact clean radio edits and an 8-file release kit."
     }
   ],
   "colophon": {
     "edition": "01",
-    "editionName": "Meridian Glass",
+    "editionName": "Assembly",
     "date": "December 2026",
     "footerLabel": "Colophon",
-    "divisionOfLabor": "Komal Gill authored the content, canonical schema, engineering constraints, curation, selection, and final review. Edition 01 (Meridian Glass) was designed and built with a frontier AI model against the standing blank-page brief.",
+    "divisionOfLabor": "Komal Gill authored the content, canonical schema, engineering constraints, curation, selection, and final review. Edition 01 (Assembly) was designed and built with a frontier AI model against the standing blank-page brief.",
     "promotionRule": "When a new frontier model releases, it builds fresh first screens against the same standing brief. A new Edition takes the live homepage only if it beats the incumbent blind across desktop and real iPhone Safari; otherwise it is archived as not promoted.",
     "archiveSeoRule": "Archived Editions are frozen snapshots marked noindex, follow with rel=canonical pointing to https://komalgill.ca/ so search and answer engines never quote stale facts.",
     "methodDisclosure": "Because live Editions are public on the web, future models may have trained on earlier Editions. That exposure is disclosed plainly whenever a new Edition is benchmarked."
