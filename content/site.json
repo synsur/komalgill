@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-11T17:45:00-05:00",
+  "updatedAt": "2026-12-11T22:32:00-05:00",
   "dateModified": "2026-12-11",
   "domain": "https://komalgill.ca",
   "person": {
@@ -11,8 +11,8 @@
     },
     "role": "Founder, Revhance Inc.",
     "headline": "Founder of Revhance Inc.",
-    "craftLine": "Small, fast software from Toronto. Most of it works offline.",
-    "bio": "Founder of Revhance Inc. in Toronto, Canada. Building small, fast native Apple apps, offline finance tools, and audio utilities without bloat or trackers.",
+    "craftLine": "Consumer apps for iPhone, Mac, and the web.",
+    "bio": "Founder of Revhance Inc. in Toronto, Canada. Building consumer apps and tools for iPhone, Mac, and the web.",
     "location": {
       "city": "Toronto",
       "region": "Ontario",
@@ -38,64 +38,8 @@
   },
   "works": [
     {
-      "id": "verge",
-      "catalogueNo": "01",
-      "name": "verge",
-      "url": "https://ontheverge.app",
-      "schemaType": "SoftwareApplication",
-      "operatingSystem": "macOS",
-      "applicationCategory": "ProductivityApplication",
-      "medium": "Swift · macOS",
-      "status": "Out now",
-      "year": 2026,
-      "summary": "An 8-pixel line resting at the left or right edge of your Mac. Pointer or keyboard tasks with zero trackers.",
-      "needsNetworkFor": "License activation and optional update checks."
-    },
-    {
-      "id": "selfaudit",
-      "catalogueNo": "02",
-      "name": "SelfAudit",
-      "url": "https://selfaudit.org",
-      "schemaType": "WebApplication",
-      "operatingSystem": "Web",
-      "applicationCategory": "FinanceApplication",
-      "medium": "Web · Local-first",
-      "status": "Out now",
-      "year": 2026,
-      "summary": "13 browser finance tools that parse bank statements and catch hidden subscriptions in Airplane Mode.",
-      "needsNetworkFor": "Nothing after the page loads."
-    },
-    {
-      "id": "rhymecut",
-      "catalogueNo": "03",
-      "name": "RhymeCut",
-      "url": "https://rhymecut.com",
-      "schemaType": "WebApplication",
-      "operatingSystem": "Web",
-      "applicationCategory": "MultimediaApplication",
-      "medium": "Web · Audio & Video",
-      "status": "Out now",
-      "year": 2026,
-      "summary": "Browser lyric video studio for rhyme highlighting, clean kinetic captions, word-synced lyrics, and beat-intact clean edits.",
-      "needsNetworkFor": "Optional account sign-in, Precision vocal separation, and Stripe checkout."
-    },
-    {
-      "id": "pretrack",
-      "catalogueNo": "04",
-      "name": "Pretrack",
-      "url": "https://pretrack.app",
-      "schemaType": "WebApplication",
-      "operatingSystem": "Web",
-      "applicationCategory": "MultimediaApplication",
-      "medium": "Web · Offline Audio",
-      "status": "Out now",
-      "year": 2026,
-      "summary": "Zero-upload browser audio prep: BPM and Auto-Tune key lock, Vocal Pocket EQ, and broken beat repair.",
-      "needsNetworkFor": "Nothing for core browser tools."
-    },
-    {
       "id": "factful",
-      "catalogueNo": "05",
+      "catalogueNo": "01",
       "name": "Factful",
       "url": "https://factful.app",
       "schemaType": "MobileApplication",
@@ -103,13 +47,12 @@
       "applicationCategory": "EducationalApplication",
       "medium": "Swift · iOS & iPadOS",
       "status": "Out now",
-      "year": 2026,
-      "summary": "Verified, surprising facts for iPhone and iPad. Pull a page down to tear it off; every entry cites its source.",
-      "needsNetworkFor": "Nothing offline; only needed to open an external source link."
+      "year": 2025,
+      "summary": "Verified, surprising facts for iPhone and iPad. Pull a page down to tear it off; every entry cites its source."
     },
     {
       "id": "vocabexpand",
-      "catalogueNo": "06",
+      "catalogueNo": "02",
       "name": "VocabExpand",
       "url": "https://vocabexpand.com",
       "schemaType": "MobileApplication",
@@ -118,8 +61,59 @@
       "medium": "Swift · iOS",
       "status": "Out now",
       "year": 2026,
-      "summary": "One word a day for iPhone. App Store Data Not Collected.",
-      "needsNetworkFor": "Nothing after install."
+      "summary": "One word a day for iPhone. App Store Data Not Collected."
+    },
+    {
+      "id": "verge",
+      "catalogueNo": "03",
+      "name": "verge",
+      "url": "https://ontheverge.app",
+      "schemaType": "SoftwareApplication",
+      "operatingSystem": "macOS",
+      "applicationCategory": "ProductivityApplication",
+      "medium": "Swift · macOS",
+      "status": "Out now",
+      "year": 2026,
+      "summary": "An 8-pixel line resting at the left or right edge of your Mac. Pointer or keyboard tasks with zero trackers."
+    },
+    {
+      "id": "selfaudit",
+      "catalogueNo": "04",
+      "name": "SelfAudit",
+      "url": "https://selfaudit.org",
+      "schemaType": "WebApplication",
+      "operatingSystem": "Web",
+      "applicationCategory": "FinanceApplication",
+      "medium": "Web · Local-first",
+      "status": "Out now",
+      "year": 2026,
+      "summary": "13 browser finance tools that parse bank statements and catch hidden subscriptions locally in Airplane Mode."
+    },
+    {
+      "id": "rhymecut",
+      "catalogueNo": "05",
+      "name": "RhymeCut",
+      "url": "https://rhymecut.com",
+      "schemaType": "WebApplication",
+      "operatingSystem": "Web",
+      "applicationCategory": "MultimediaApplication",
+      "medium": "Web · Audio & Video",
+      "status": "Out now",
+      "year": 2026,
+      "summary": "Browser lyric video studio for rhyme highlighting, clean kinetic captions, word-synced lyrics, and beat-intact clean edits."
+    },
+    {
+      "id": "pretrack",
+      "catalogueNo": "06",
+      "name": "Pretrack",
+      "url": "https://pretrack.app",
+      "schemaType": "WebApplication",
+      "operatingSystem": "Web",
+      "applicationCategory": "MultimediaApplication",
+      "medium": "Web · Audio",
+      "status": "Out now",
+      "year": 2026,
+      "summary": "Zero-upload browser audio prep: BPM and Auto-Tune key lock, Vocal Pocket EQ, and broken beat repair."
     },
     {
       "id": "steppet",
@@ -131,9 +125,8 @@
       "applicationCategory": "HealthApplication",
       "medium": "Swift · iOS",
       "status": "Out now",
-      "year": 2026,
-      "summary": "Walking companion in Apple Health, Dynamic Island, Lock Screen widgets, and an illustrated biome. No accounts, no cloud health uploads.",
-      "needsNetworkFor": "Nothing. Health data stays on-device."
+      "year": 2025,
+      "summary": "Walking companion in Apple Health, Dynamic Island, Lock Screen widgets, and an illustrated biome."
     }
   ],
   "colophon": {

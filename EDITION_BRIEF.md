@@ -5,7 +5,7 @@ Every future Edition run reads ONLY `content/site.json` and this file. Do not in
 
 ## 1. The Subject & Audience
 - **Person:** Komal Gill (`/ˈkoʊ.məl ɡɪl/`), founder of Revhance Inc. (`revhance.com`) in Toronto, Canada.
-- **Through-line:** Small, fast software — native Apple apps, offline finance tools, and audio utilities without bloat or trackers.
+- **Through-line:** Consumer apps and tools for iPhone, Mac, and the web.
 - **Audience:** Anyone Googling Komal — people who know him, founders, sponsors, investors, and collaborators. Frame 1 must establish immediate composure, originality, and serious craft within 2 seconds. Never hinge the personal site on a single app.
 
 ## 2. Hard Engineering & SEO/AEO Contract

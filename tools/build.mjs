@@ -317,11 +317,10 @@ function buildHomeHtml(site, notes, assets) {
           <span class="work-row-num">${esc(w.catalogueNo)}</span>
           <div class="work-row-identity">
             <a class="work-row-title" href="${esc(w.url)}" target="_blank" rel="noopener noreferrer">${esc(w.name)}</a>
-            <span class="work-row-medium">${esc(w.medium)}</span>
+            <span class="work-row-medium">${esc(w.medium)} &middot; ${esc(w.year)}</span>
           </div>
           <div class="work-row-body">
             <p class="work-row-summary">${esc(w.summary)}</p>
-            <p class="work-row-network"><strong>Network:</strong> ${esc(w.needsNetworkFor)}</p>
           </div>
           <a class="work-row-visit" href="${esc(w.url)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${esc(w.name)} at ${esc(hostLabel(w.url))}">
             <span>${esc(hostLabel(w.url))}</span>
@@ -465,7 +464,7 @@ function buildHomeHtml(site, notes, assets) {
         </button>
       </div>
       <p class="drawer-intro">
-        Native Apple apps and local-first software built at ${esc(site.studio.name)}
+        Consumer apps and web software built at ${esc(site.studio.name)}
       </p>
       <ol class="drawer-works-list">
 ${drawerWorks}
@@ -493,7 +492,7 @@ ${drawerWorks}
         <div>
           <p class="studio-plinth-label">Company &middot; ${esc(site.studio.location)}</p>
           <h3>${esc(site.studio.name)}</h3>
-          <p>${esc(site.studio.summary)} Home to the native Apple apps and local-first tools listed below.</p>
+          <p>${esc(site.studio.summary)} Home to the consumer apps and web tools listed below.</p>
         </div>
         <a class="plinth-btn" href="${esc(site.studio.url)}" target="_blank" rel="noopener noreferrer">
           Visit revhance.com &#8599;
@@ -859,7 +858,7 @@ function buildLlmsTxt(site, notes) {
     '',
     ...site.works.map(
       (w) =>
-        `- [${w.name}](${w.url}): ${w.medium}. ${w.summary} Network: ${w.needsNetworkFor}`
+        `- [${w.name}](${w.url}): ${w.medium} (${w.year}). ${w.summary}`
     ),
     '',
     '## Notes',
